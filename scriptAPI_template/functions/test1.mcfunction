@@ -1,2 +1,1 @@
-say hallo
-
+say 今日っわ
