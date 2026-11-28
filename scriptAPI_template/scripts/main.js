@@ -30,7 +30,7 @@ server.world.afterEvents.playerInteractWithBlock.subscribe(ev => {
 //羽を使った時の処理
 server.world.afterEvents.itemUse.subscribe(ev => {
     if (ev.itemStack.typeId === "minecraft:feather") {
-        ev.source.runCommand("function feather");
+        ev.source.runCommand("function test1");
     }
 })
 //氷を使った時の処理
