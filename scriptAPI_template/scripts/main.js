@@ -513,20 +513,29 @@ server.world.beforeEvents.entityHurt.subscribe(ev => {
 });
 server.world.afterEvents.entityDie.subscribe(ev => {
 
-
     const killer = ev.damageSource?.damagingEntity;
     const deadEntity = ev.deadEntity;
 
-    if (!killer) {
-        return;
-    }
+    if (!killer) return;
+    if (killer.typeId !== "minecraft:player") return;
 
-    if (killer.typeId !== "minecraft:player") {
-        return;
-    }
+    // モンスターのTagと実行するFunction
+    const mobFunctions = {
+        "mob_goblin": "goblin_kill",
+        "mob_knight": "knight_kill",
+        "mob_king": "king_kill"
+    };
 
-    if (deadEntity.nameTag === "ゾンビ") {
-        killer.runCommand("function zombie_kill");
+    // 倒されたエンティティのTagを確認
+    for (const tag of deadEntity.getTags()) {
+
+        const functionName = mobFunctions[tag];
+
+        if (functionName) {
+            killer.runCommand(`function ${functionName}`);
+            break;
+        }
+
     }
 
 });
