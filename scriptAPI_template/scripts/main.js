@@ -513,7 +513,9 @@ server.world.beforeEvents.entityHurt.subscribe(ev => {
 });
 server.world.afterEvents.entityDie.subscribe(ev => {
 
+
     const killer = ev.damageSource?.damagingEntity;
+    const deadEntity = ev.deadEntity;
 
     if (!killer) {
         return;
@@ -523,9 +525,9 @@ server.world.afterEvents.entityDie.subscribe(ev => {
         return;
     }
 
-    killer.runCommand(
-        "scoreboard players add @s kills 1"
-    );
+    if (deadEntity.nameTag === "ゾンビ") {
+        killer.runCommand("function zombie_kill");
+    }
 
 });
 //雪玉
