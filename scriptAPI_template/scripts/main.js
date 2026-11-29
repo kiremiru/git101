@@ -566,3 +566,32 @@ server.system.runInterval(() => {
     }
 
 }, 20);
+//レベル表示
+server.system.runInterval(() => {
+
+    const objective = server.world.scoreboard.getObjective("Lv");
+    if (!objective) return;
+
+    for (const dimension of [
+        server.world.getDimension("overworld"),
+        server.world.getDimension("nether"),
+        server.world.getDimension("the_end")
+    ]) {
+
+        for (const entity of dimension.getEntities()) {
+
+            const identity = entity.scoreboardIdentity;
+            if (!identity) continue;
+
+            const lv = objective.getScore(identity) ?? 0;
+
+            // 元の名前を取得
+            const originalName = entity.typeId
+                .replace("minecraft:", "");
+
+            entity.nameTag = `§cLv${lv}§r ${originalName}`;
+
+        }
+    }
+
+}, 10);
