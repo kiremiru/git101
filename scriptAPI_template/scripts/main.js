@@ -406,13 +406,13 @@ server.world.afterEvents.entityDie.subscribe(ev => {
     });
 
 });
-//金の表示
-system.runInterval(() => {
-    const objective = world.scoreboard.getObjective("money");
+// 金の表示
+server.system.runInterval(() => {
+    const objective = server.world.scoreboard.getObjective("money");
 
     if (!objective) return;
 
-    for (const player of world.getPlayers()) {
+    for (const player of server.world.getAllPlayers()) {
         const identity = player.scoreboardIdentity;
         if (!identity) continue;
 
@@ -423,6 +423,7 @@ system.runInterval(() => {
         );
     }
 }, 10);
+
 //勝敗設定
 server.system.runInterval(() => {
 
