@@ -572,6 +572,14 @@ server.system.runInterval(() => {
     const objective = server.world.scoreboard.getObjective("Lv");
     if (!objective) return;
 
+    // モンスターの名前一覧
+    const mobNames = {
+        "mob_goblin": "ゴブリン",
+        "mob_knight": "ナイト",
+        "mob_king": "キング"
+    };
+
+    // 3つのディメンションを対象にする
     for (const dimension of [
         server.world.getDimension("overworld"),
         server.world.getDimension("nether"),
@@ -583,13 +591,21 @@ server.system.runInterval(() => {
             const identity = entity.scoreboardIdentity;
             if (!identity) continue;
 
+            // レベル取得
             const lv = objective.getScore(identity) ?? 0;
 
-            // 元の名前を取得
-            const originalName = entity.typeId
-                .replace("minecraft:", "");
+            // Tagからモンスター名を取得
+            let mobName = "モンスター";
 
-            entity.nameTag = `§cLv.${lv}§r ${originalName}`;
+            for (const tag of entity.getTags()) {
+                if (mobNames[tag]) {
+                    mobName = mobNames[tag];
+                    break;
+                }
+            }
+
+            // 名前タグ設定
+            entity.nameTag = `§c[Lv${lv}]§r ${mobName}`;
 
         }
     }
