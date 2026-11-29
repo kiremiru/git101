@@ -406,27 +406,23 @@ server.world.afterEvents.entityDie.subscribe(ev => {
     });
 
 });
-//カウント
-server.system.runInterval(() => {
+//金の表示
+system.runInterval(() => {
+    const objective = world.scoreboard.getObjective("money");
 
-    const objective = server.world.scoreboard.getObjective("kills");
-    const deathObjective = server.world.scoreboard.getObjective("deaths");
+    if (!objective) return;
 
-    if (!objective || !deathObjective) {
-        return;
-    }
+    for (const player of world.getPlayers()) {
+        const identity = player.scoreboardIdentity;
+        if (!identity) continue;
 
-    for (const player of server.world.getAllPlayers()) {
-
-        const kills = objective.getScore(player) ?? 0;
-        const deaths = deathObjective.getScore(player) ?? 0;
+        const money = objective.getScore(identity) ?? 0;
 
         player.onScreenDisplay.setActionBar(
-            `§cKills: ${kills} §f| §9Deaths: ${deaths}`
+            `${money.toLocaleString("en-US")} §eG§r`
         );
     }
-
-}, 1);
+}, 10);
 //勝敗設定
 server.system.runInterval(() => {
 
