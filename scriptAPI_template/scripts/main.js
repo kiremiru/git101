@@ -605,7 +605,7 @@ server.system.runInterval(() => {
             }
 
             // 名前タグ設定
-            entity.nameTag = `${mobName} §f[Lv${lv}]§r`;
+            entity.nameTag = `${mobName} §f[Lv.${lv}]§r`;
 
         }
     }
