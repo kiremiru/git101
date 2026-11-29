@@ -589,7 +589,7 @@ server.system.runInterval(() => {
             const originalName = entity.typeId
                 .replace("minecraft:", "");
 
-            entity.nameTag = `§cLv${lv}§r ${originalName}`;
+            entity.nameTag = `§cLv.${lv}§r ${originalName}`;
 
         }
     }
