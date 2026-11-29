@@ -419,7 +419,7 @@ server.system.runInterval(() => {
         const money = objective.getScore(identity) ?? 0;
 
         player.onScreenDisplay.setActionBar(
-            `${money.toLocaleString("en-US")} §eG§r`
+            `          ${money.toLocaleString("en-US")} §eG§r`
         );
     }
 }, 10);
